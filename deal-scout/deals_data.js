@@ -1,12 +1,12 @@
 window.DEAL_DATA = {
   "metadata": {
-    "last_scan_time": "December 19, 2026 at 04:31 PM",
+    "last_scan_time": "December 19, 2026 at 11:48 PM",
     "total_corridors": 9,
-    "live_verified_count": 7,
-    "qualified_deals_count": 4,
-    "total_savings_opportunity": 182.0,
-    "max_single_savings": 89,
-    "average_flight_price": 344.8,
+    "live_verified_count": 8,
+    "qualified_deals_count": 2,
+    "total_savings_opportunity": 93.0,
+    "max_single_savings": 50,
+    "average_flight_price": 332.8,
     "system_status": "Operational & Live Market Connected",
     "model_engine": "Google Flights Real-Time Ingestion + Gemini Gotcha Auditor + 90-Day Percentile Radar"
   },
@@ -54,18 +54,16 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "WAIT / PASS",
-        "baggage_status": "$45+ Carry-on Fee (Personal item only included)",
+        "baggage_status": "$45+ Carry-on Fee",
         "gotchas": [
-          "Unbundled baggage fees significantly increase final trip cost",
-          "Tight 30-minute layover in Las Vegas (LAS) risks missed connections during peak holiday travel",
-          "Late arrival time of 1:56 PM disrupts the first day of the ski trip",
-          "Operated on an Airbus A321neo with high-density seating"
+          "Unbundled fare means overhead carry-on and checked bags cost extra",
+          "Tight 30-minute layover via Las Vegas (LAS) creates high risk of missed connection during winter peak travel",
+          "Operated on an Airbus A321neo with a total travel time exceeding 6 hours for a domestic route"
         ],
         "positive_highlights": [
-          "Flown on mainline Airbus A321neo rather than a cramped regional jet",
-          "Covers the peak Christmas and New Year holiday window"
+          "Covers the peak Christmas and New Year holiday ski break window (Dec 22 - Jan 5)"
         ],
-        "rationale": "At the 52.8th historical percentile for a 1-stop itinerary with extreme ancillary fee traps and an impossibly tight 30-minute winter connection, this fare offers zero holiday savings. Pass on this routing and look for mainline carrier holiday sales or nonstop alternatives to avoid missed connections and baggage penalty traps."
+        "rationale": "At the 52.8th percentile for price during the peak holiday season, this fare offers no actual savings compared to the seasonal median. Combined with a risky 30-minute winter connection in Las Vegas and hidden baggage fees, this itinerary represents poor overall value."
       },
       "history_90d": [
         273,
@@ -98,45 +96,46 @@ window.DEAL_DATA = {
       "end_date": "2027-01-06",
       "duration_nights": 14,
       "duration_label": "14 Nights (2 Free Bags for Skis)",
-      "airline": "Delta Air Lines",
-      "price": 440,
+      "airline": "Frontier Airlines",
+      "price": 410,
       "target_price": 440,
       "max_acceptable_price": 500,
-      "stops": 0,
-      "layover_hrs": 0,
-      "connection": null,
-      "departure_time": "11:00 AM",
-      "arrival_time": "2:30 PM",
-      "flight_duration_hrs": "3h 30m",
-      "cabin": "Main Cabin",
+      "stops": 1,
+      "layover_hrs": 0.5,
+      "connection": "LAS",
+      "departure_time": "8:40 PM",
+      "arrival_time": "5:35 PM",
+      "flight_duration_hrs": "6h 06m",
+      "cabin": "Economy (1 stop via LAS \u2022 Airbus A321neo)",
       "booking_url": "https://www.google.com/travel/flights?q=flights+from+ATL+to+SLC+on+2026-12-23+through+2027-01-06",
       "kayak_url": "https://www.kayak.com/flights/ATL-SLC/2026-12-23/2027-01-06",
-      "notes": "Southwest includes 2 free checked bags (ideal for ski & snowboard gear without extra bag fees).",
-      "is_live": false,
-      "quote_source": "Benchmark (Route unavailable on Google Flights)",
+      "notes": "Cheapest flight ($410). Nonstop direct available at $1049.",
+      "is_live": true,
+      "quote_source": "Lowest Live Google Flights Fare",
       "stats": {
-        "percentile_rank": 100.0,
+        "percentile_rank": 81.0,
         "min_price": 208,
         "max_price": 440,
         "median_price": 293.5,
         "avg_price": 321.98,
-        "price_score": 1.0,
+        "price_score": 0.871,
         "is_deal": false,
         "tier": "OVERPRICED",
         "estimated_savings": 0.0
       },
       "audit": {
-        "verdict": "BUY NOW",
-        "baggage_status": "Free Overhead Roller Included (Skis fly free if within standard 2-bag checked allowance)",
+        "verdict": "WAIT / PASS",
+        "baggage_status": "$45-$65+ per direction for carry-on and checked bags (Ultra Low-Cost Carrier unbundled pricing)",
         "gotchas": [
-          "Peak Christmas and New Year holiday demand window with historically high pricing baseline",
-          "Delta Main Cabin allows full overhead carry-on, but peak flight bins fill up quickly"
+          "Extremely high 81st percentile historical pricing for an ultra low-cost carrier",
+          "Tight 30-minute connection in Las Vegas (LAS) increases winter delay/missed connection risks",
+          "Airbus A321neo operated by Frontier means zero complimentary bags for skis or luggage",
+          "Total travel time exceeds 6 hours with a stopover during peak holiday rush"
         ],
         "positive_highlights": [
-          "Nonstop direct routing eliminating winter hub connection risks",
-          "Optimal 11:00 AM departure time avoiding crack-of-dawn airport rushes"
+          "Covers the high-demand Christmas to New Year peak travel window"
         ],
-        "rationale": "Christmas through New Year flights to ski destinations are peak-demand spikes where rates rarely drop further. Securing a nonstop Delta Main Cabin flight at median baseline pricing during the holidays is a strong win."
+        "rationale": "At the 81st historical percentile with unbundled fees for a 1-stop red-eye routing through Las Vegas, this fare offers poor value for a budget carrier. You should wait or look for mainline carrier holiday sales that include baggage allowances."
       },
       "history_90d": [
         268,
@@ -152,7 +151,7 @@ window.DEAL_DATA = {
         330,
         410,
         410,
-        440
+        410
       ]
     },
     {
@@ -175,11 +174,11 @@ window.DEAL_DATA = {
       "max_acceptable_price": 280,
       "stops": 1,
       "layover_hrs": 0.5,
-      "connection": "HOU",
-      "departure_time": "6:00 AM",
-      "arrival_time": "10:15 AM",
-      "flight_duration_hrs": "5h 15m",
-      "cabin": "Economy (1 stop via HOU \u2022 Boeing 737MAX 8 Passenger)",
+      "connection": "MDW",
+      "departure_time": "6:20 AM",
+      "arrival_time": "12:45 PM",
+      "flight_duration_hrs": "5h 30m",
+      "cabin": "Economy (1 stop via MDW \u2022 Boeing 737MAX 8 Passenger)",
       "booking_url": "https://www.google.com/travel/flights?q=flights+from+ATL+to+SLC+on+2027-06-12+through+2027-06-20",
       "kayak_url": "https://www.kayak.com/flights/ATL-SLC/2027-06-12/2027-06-20",
       "notes": "Cheapest flight ($597). Nonstop direct available at $1018.",
@@ -198,18 +197,18 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "WAIT / PASS",
-        "baggage_status": "2 Bags Free",
+        "baggage_status": "2 Bags Free (Southwest standard policy)",
         "gotchas": [
-          "97.8th percentile historical pricing indicates severely inflated peak summer rates",
-          "1-stop routing via HOU with a very tight 30-minute layover risks misconnection",
-          "Early 6:00 AM departure out of ATL requiring pre-dawn airport arrival"
+          "Priced at the 97.8th percentile, representing an extremely inflated fare for this route",
+          "1-stop routing via MDW with a very tight 30-minute layover carrying tight connection risks",
+          "Early departure time at 6:20 AM requiring a pre-dawn arrival at ATL"
         ],
         "positive_highlights": [
-          "Southwest Airlines includes two free checked bags per passenger",
-          "Operated by a modern Boeing 737MAX 8 passenger aircraft",
-          "Allows full flexibility for summer hiking date adjustments"
+          "Includes Southwest's generous policy of two free checked bags",
+          "Operated on a modern Boeing 737-MAX 8 aircraft",
+          "Allows full carry-on bag included without basic economy restrictions"
         ],
-        "rationale": "At the 97.8th percentile, $597 is a severely overinflated fare for this corridor despite Southwest's generous two free checked bags. You should wait for prices to normalize or track alternative routings before locking in this overpriced summer ticket."
+        "rationale": "At the 97.8th percentile, this $597 fare is drastically overpriced for a summer hiking trip to Salt Lake City. You should wait and pass on this booking as historical data indicates prices will drop significantly closer to departure."
       },
       "history_90d": [
         597,
@@ -273,16 +272,16 @@ window.DEAL_DATA = {
         "verdict": "WAIT / PASS",
         "baggage_status": "Free Overhead Roller Included (Delta Main Cabin)",
         "gotchas": [
-          "Regional jet (CRJ-900) requires gate-valet pink-tagging for standard roller bags",
-          "Priced at the 51.7th percentile, indicating standard holiday pricing without actual savings",
-          "Short regional routes carry a high per-mile cost ratio"
+          "Regional jet (CRJ-900) requires gate-valet pink-tagging for large roller bags",
+          "Priced at the 51.7th historical percentile with zero estimated savings vs median",
+          "Holiday peak dates (Dec 22 - Jan 4) inflate regional short-haul pricing"
         ],
         "positive_highlights": [
-          "Nonstop direct flight with a very short duration of under one hour",
-          "Operated by Delta Connection with standard Main Cabin perks",
-          "Convenient midday schedule avoiding early morning winter delays"
+          "Nonstop direct routing with a quick 57-minute flight time",
+          "Delta Main Cabin fare includes standard carry-on and personal item access",
+          "Mid-day departure time (11:15 AM) minimizes early morning rush risks"
         ],
-        "rationale": "At the 51.7th percentile, this $208 fare offers no actual holiday savings compared to historical medians for this short regional hop. Given it is a standard price for the semester break window, you can safely wait to see if promotional fare adjustments or better regional pricing materialize."
+        "rationale": "At the 51.7th historical percentile for this ultra-short regional hop, this $208 fare offers no actual holiday discount despite securing a convenient nonstop. Travelers should monitor for minor downward adjustments or alternate ground transit alternatives given the high relative baseline cost."
       },
       "history_90d": [
         208,
@@ -347,13 +346,14 @@ window.DEAL_DATA = {
         "baggage_status": "$45+ Carry-on Fee",
         "gotchas": [
           "Unbundled fare means overhead carry-on and checked bags cost extra",
-          "Absurd 1-stop routing via BWI for a 230-mile direct market (ATL to CLT is normally a 1-hour nonstop)",
-          "Extremely overpriced at the 92.1st historical percentile for a budget airline connection"
+          "Extremely overpriced at the 92.1th percentile for a short regional route",
+          "Adds an unnecessary 1-stop connection via BWI for a short ATL-CLT trip",
+          "Very tight 30-minute layover at BWI increases risk of misconnecting"
         ],
         "positive_highlights": [
-          "Operated by modern Airbus A321neo aircraft"
+          "Operates on a modern Airbus A321neo aircraft"
         ],
-        "rationale": "At the 92.1st percentile, paying $418 on Frontier for a ridiculous 1-stop detour via BWI on a short regional hop is an egregious trap. Wait, pass, or look for a nonstop alternative on American or Delta."
+        "rationale": "At the 92.1st percentile ($418), this Frontier itinerary is vastly overpriced for a short regional corridor that is usually much cheaper nonstop on legacy carriers. Avoid this ticket and wait for a more reasonable fare or book a direct option."
       },
       "history_90d": [
         418,
@@ -415,19 +415,18 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "BUY NOW",
-        "baggage_status": "2 Bags Free (Southwest standard policy includes two complimentary checked bags and a free carry-on)",
+        "baggage_status": "2 Bags Free (Southwest includes two free checked bags and a free carry-on)",
         "gotchas": [
-          "2-stop routing significantly increases total travel time to 6h 45m",
-          "Late night arrival into Salt Lake City at 1:05 AM",
-          "Winter connection exposure through Nashville (BNA)",
-          "Older Boeing 737-700 aircraft equipment"
+          "2-stop routing introduces multiple points of winter weather and delay vulnerability",
+          "Red-eye arrival time of 1:05 AM at destination",
+          "Operating aircraft is an older Boeing 737-700 with high-density configuration"
         ],
         "positive_highlights": [
-          "Priced in the 14.6th historical percentile for peak Christmas holiday travel",
-          "$43 estimated savings vs. current seasonal median",
-          "Generous Southwest baggage policy saves up to $140+ in hidden bag fees"
+          "Exceptional holiday pricing falling in the 14.6th historical percentile",
+          "Substantial savings of $43 below the seasonal median during peak Christmas ski week",
+          "Generous baggage policy saves $140+ in hidden bag fees compared to ultra-low-cost carriers"
         ],
-        "rationale": "At the 14.6th percentile during peak Christmas ski week, this fare represents a strong holiday value with substantial savings. Despite the tedious two-stop routing and late-night arrival, you should lock this in now before holiday inventory tightens further."
+        "rationale": "Securing a roundtrip fare in the 14.6th percentile during peak Christmas ski week is a rare win, especially with two free checked bags included. Despite the tedious two-stop routing and late arrival, you should lock this rate in immediately before holiday demand drives prices higher."
       },
       "history_90d": [
         472,
@@ -491,17 +490,16 @@ window.DEAL_DATA = {
         "verdict": "BUY NOW",
         "baggage_status": "$45+ Carry-on Fee (Personal item only included)",
         "gotchas": [
-          "Unbundled carry-on and checked bag fees on Frontier",
-          "Tight 30-minute connection at DFW during peak winter travel",
-          "Operated on an Airbus A321 via 1-stop routing instead of nonstop",
-          "High holiday demand for MLK weekend ski trip"
+          "Unbundled fare means overhead carry-on and checked bags cost extra",
+          "0.5h layover at DFW is exceptionally tight for winter connections",
+          "Airbus A321 operating on a 1-stop itinerary with limited schedule recovery options"
         ],
         "positive_highlights": [
-          "Priced at the 24.7th historical percentile, saving $50 vs the median",
-          "Good daytime departure time (10:08 AM) avoiding crack-of-dawn airport rushes",
-          "Strong value for a peak MLK long weekend ski holiday"
+          "Priced at the 24.7th historical percentile for MLK weekend",
+          "Estimated savings of $50 compared to the seasonal median fare",
+          "Ages-friendly daytime departure time avoiding red-eye hassles"
         ],
-        "rationale": "At the 24.7th historical percentile for a peak MLK ski weekend, this fare delivers genuine holiday savings despite Frontier's unbundled baggage fees. Factor in the tight 30-minute DFW connection and bag costs, but lock it in now before holiday pricing spikes."
+        "rationale": "Securing a 24th-percentile rate over the high-demand MLK holiday weekend provides exceptional value despite the unbundled fees. Travelers should book immediately but pack light and monitor the tight DFW connection closely."
       },
       "history_90d": [
         146,
@@ -534,47 +532,43 @@ window.DEAL_DATA = {
       "end_date": "2027-03-16",
       "duration_nights": 4,
       "duration_label": "4 Nights (Spring Break)",
-      "airline": "Frontier Airlines",
-      "price": 79,
+      "airline": "Southwest Airlines",
+      "price": 169,
       "target_price": 110,
       "max_acceptable_price": 150,
-      "stops": 0,
-      "layover_hrs": 0.0,
-      "connection": null,
-      "departure_time": "10:13 PM",
-      "arrival_time": "11:51 PM",
-      "flight_duration_hrs": "1h 38m",
-      "cabin": "Economy (Direct Nonstop \u2022 Airbus A320neo)",
+      "stops": 1,
+      "layover_hrs": 0.5,
+      "connection": "PIT",
+      "departure_time": "6:50 PM",
+      "arrival_time": "12:10 AM",
+      "flight_duration_hrs": "3h 55m",
+      "cabin": "Economy (1 stop via PIT \u2022 Boeing 737MAX 8 Passenger)",
       "booking_url": "https://www.google.com/travel/flights?q=flights+from+ATL+to+MCO+on+2027-03-12+through+2027-03-16",
       "kayak_url": "https://www.kayak.com/flights/ATL-MCO/2027-03-12/2027-03-16",
-      "notes": "Nonstop 1 hour 20 min flight. Very high Spring Break family volume.",
+      "notes": "Cheapest flight ($169). Nonstop direct available at $218.",
       "is_live": true,
       "quote_source": "Lowest Live Google Flights Fare",
       "stats": {
-        "percentile_rank": 6.7,
+        "percentile_rank": 51.7,
         "min_price": 64,
         "max_price": 263,
         "median_price": 168,
         "avg_price": 165.11,
-        "price_score": 0.075,
-        "is_deal": true,
-        "tier": "STRONG BUY",
-        "estimated_savings": 89
+        "price_score": 0.528,
+        "is_deal": false,
+        "tier": "AVERAGE",
+        "estimated_savings": 0.0
       },
       "audit": {
-        "verdict": "BUY NOW",
-        "baggage_status": "$45+ Carry-on Fee (Personal item included, overhead bag unbundled)",
+        "verdict": "WAIT / PASS",
+        "baggage_status": "Generous: 2 Free Checked Bags + Full Carry-on & Personal Item",
         "gotchas": [
-          "Unbundled baggage fees for overhead carry-ons and checked bags",
-          "Late night arrival into Orlando at 11:51 PM",
-          "Ultra-low-cost carrier strict size limits for free personal items"
+          "Tight 0.5h layover connection in PIT \u2014 high missed connection risk"
         ],
         "positive_highlights": [
-          "Direct nonstop flight with Airbus A320neo",
-          "Extremely low historical 6.7th percentile pricing for Spring Break",
-          "Estimated savings of $89 versus the median route fare"
+          "Southwest perk: 2 free checked bags included, saving up to $140 roundtrip"
         ],
-        "rationale": "At the 6.7th historical percentile during peak Spring Break dates, this $79 nonstop fare represents an exceptional bottom-market value that will not drop further. Lock in this price immediately, just factor in Frontier's unbundled baggage fees if traveling with more than a personal backpack."
+        "rationale": "Fare sits near median historical levels ($168). Recommend tracking this corridor for typical fare dips 4-6 weeks out."
       },
       "history_90d": [
         180,
@@ -590,7 +584,7 @@ window.DEAL_DATA = {
         138,
         64,
         64,
-        79
+        169
       ]
     },
     {
@@ -607,47 +601,46 @@ window.DEAL_DATA = {
       "end_date": "2027-04-12",
       "duration_nights": 3,
       "duration_label": "3 Nights (Weekend Escape)",
-      "airline": "United Airlines",
-      "price": 379,
+      "airline": "Frontier Airlines",
+      "price": 211,
       "target_price": 140,
       "max_acceptable_price": 195,
       "stops": 1,
       "layover_hrs": 0.5,
-      "connection": "IAD",
-      "departure_time": "6:00 AM",
-      "arrival_time": "11:37 AM",
-      "flight_duration_hrs": "4h 30m",
-      "cabin": "Economy (1 stop via IAD \u2022 Embraer 175)",
+      "connection": "IAH",
+      "departure_time": "5:28 PM",
+      "arrival_time": "2:43 PM",
+      "flight_duration_hrs": "5h 29m",
+      "cabin": "Economy (1 stop via IAH \u2022 Airbus A321neo)",
       "booking_url": "https://www.google.com/travel/flights?q=flights+from+CLT+to+MIA+on+2027-04-09+through+2027-04-12",
       "kayak_url": "https://www.kayak.com/flights/CLT-MIA/2027-04-09/2027-04-12",
-      "notes": "Cheapest flight ($379). Nonstop direct available at $598.",
+      "notes": "Cheapest flight ($211). Nonstop direct available at $598.",
       "is_live": true,
       "quote_source": "Lowest Live Google Flights Fare",
       "stats": {
-        "percentile_rank": 56.2,
+        "percentile_rank": 25.8,
         "min_price": 163,
         "max_price": 685,
         "median_price": 279,
         "avg_price": 332.33,
-        "price_score": 0.414,
+        "price_score": 0.092,
         "is_deal": false,
-        "tier": "AVERAGE",
-        "estimated_savings": 0.0
+        "tier": "GOOD VALUE",
+        "estimated_savings": 68
       },
       "audit": {
-        "verdict": "WAIT / PASS",
-        "baggage_status": "Free Overhead Roller Included for Standard Economy",
+        "verdict": "FAIR VALUE",
+        "baggage_status": "$45-$65+ Carry-on Fee (Frontier unbundles overhead bags and personal items only are free)",
         "gotchas": [
-          "Regional jet Embraer 175 requires gate valet pink-tags for large rollers",
-          "Extreme backtracking via IAD for a CLT-MIA flight",
-          "Tight 30-minute connection at Washington Dulles (IAD)",
-          "Priced at the 56.2th percentile, offering zero savings compared to historical median"
+          "Unbundled baggage fees easily wipe out base fare savings",
+          "Tight 30-minute connection at IAH risks misconnecting bags or passengers",
+          "Deviates heavily on a south-bound route with a bizarre stop in Houston (IAH) adding massive total travel time over a simple nonstop"
         ],
         "positive_highlights": [
-          "Standard United Economy includes a full-size carry-on and personal item",
-          "Early morning departure maximizes your first day in Miami"
+          "Priced at the 25.8th percentile, offering $68 in estimated savings vs the historical median",
+          "Operates on a modern Airbus A321neo aircraft"
         ],
-        "rationale": "At the 56.2th percentile with zero savings and a bizarre 1-stop routing via IAD for a direct-corridor trip, this fare offers poor value. You should wait for a better direct or well-connected option rather than risking a tight connection on a regional jet."
+        "rationale": "While priced below the historical median for a weekend escape, the 30-minute Houston connection and Frontier's unbundled baggage fees introduce high friction and risk. Travelers should weigh if the modest savings justify a convoluted itinerary and potential ancillary fees."
       },
       "history_90d": [
         469,
@@ -663,7 +656,7 @@ window.DEAL_DATA = {
         463,
         211,
         400,
-        379
+        211
       ]
     }
   ]
