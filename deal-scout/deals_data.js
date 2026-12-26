@@ -1,6 +1,6 @@
 window.DEAL_DATA = {
   "metadata": {
-    "last_scan_time": "December 25, 2026 at 04:31 PM",
+    "last_scan_time": "December 25, 2026 at 11:47 PM",
     "total_corridors": 9,
     "live_verified_count": 5,
     "qualified_deals_count": 5,
@@ -54,17 +54,17 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "BUY NOW",
-        "baggage_status": "Free Overhead Roller Included (Delta Main Cabin includes standard carry-on and personal item)",
+        "baggage_status": "Free Overhead Roller Included (Delta Main Cabin)",
         "gotchas": [
-          "Peak holiday demand pricing (Dec 22 \u2013 Jan 5 spans Christmas and New Year)",
-          "Historical 97.8th percentile price reflects steep seasonal surge"
+          "Peak holiday demand pricing spanning Christmas and New Year's Eve",
+          "High historical percentile (97.8th) driven entirely by seasonal holiday surcharges"
         ],
         "positive_highlights": [
-          "Direct nonstop routing eliminating connection risks during peak winter travel",
-          "Favorable morning schedule departing ATL at 8:40 AM",
-          "Major carrier reliability with Delta Main Cabin perks"
+          "Direct nonstop routing eliminating winter hub connection risks",
+          "Favorable morning schedule ensuring arrival by midday",
+          "Full standard Main Cabin amenities including a free carry-on bag and advance seat selection"
         ],
-        "rationale": "Although priced at the 97.8th percentile, this is standard for peak Christmas and New Year holiday ski travel to Salt Lake City. Waiting will only yield higher fares or sold-out nonstop inventory, making this an essential immediate purchase."
+        "rationale": "Fares for this peak Christmas and New Year holiday window are at absolute seasonal highs and will not drop further as departure approaches. Secure this nonstop Delta itinerary immediately to lock in holiday availability."
       },
       "history_90d": [
         330,
@@ -126,17 +126,18 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "BUY NOW",
-        "baggage_status": "Free Overhead Roller Included (Main Cabin standard)",
+        "baggage_status": "Free Overhead Roller Included (Standard Delta Main Cabin allowance, plus standard ski bag policy)",
         "gotchas": [
-          "97.9th percentile historical pricing due to peak Christmas travel demand",
-          "Winter weather vulnerabilities for holiday travel though routing is nonstop"
+          "97.9th percentile historical pricing reflecting peak Christmas-to-New-Year holiday demand",
+          "Winter weather vulnerabilities at Atlanta (ATL) or Salt Lake City (SLC) during peak holiday travel",
+          "No further price drops expected for this specific peak holiday window"
         ],
         "positive_highlights": [
-          "Nonstop direct service optimizing holiday travel efficiency",
-          "Delta Main Cabin includes full overhead carry-on and standard perks",
-          "Favorable 3h 30m total travel time"
+          "Nonstop direct routing eliminating connection risks during winter storms",
+          "Favorable daytime schedule (11:00 AM departure) avoiding pre-dawn airport rushes",
+          "Delta Main Cabin inclusion of standard carry-on and flexible change policy"
         ],
-        "rationale": "Prices are at the 97.9th historical percentile due to peak Christmas ski season demand, meaning further drops are highly unlikely as inventory tightens. Lock in this nonstop Delta Main Cabin fare immediately to secure your holiday travel dates."
+        "rationale": "Although priced in the 98th percentile due to peak Christmas ski holiday demand, this nonstop Delta itinerary offers essential reliability and schedule protection. Given the intense seasonal demand for Salt Lake City during this two-week window, fares are locked at peak levels and waiting will only risk availability."
       },
       "history_90d": [
         440,
@@ -198,15 +199,17 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "WAIT / PASS",
-        "baggage_status": "Generous: 2 Free Checked Bags + Full Carry-on & Personal Item",
+        "baggage_status": "2 Bags Free",
         "gotchas": [
-          "Tight 0.5h layover connection in HOU \u2014 high missed connection risk",
-          "Early morning departure (6:00 AM) requires arriving at airport by 4:30 AM"
+          "97.8th percentile historical pricing indicates extreme peak pricing",
+          "Early departure time at 6:00 AM",
+          "1 stop itinerary via HOU with a tight 30-minute layover"
         ],
         "positive_highlights": [
-          "Southwest perk: 2 free checked bags included, saving up to $140 roundtrip"
+          "Includes two free checked bags standard with Southwest Airlines",
+          "Operated by a mainline Boeing 737MAX 8 with no regional jet gate-check hassle"
         ],
-        "rationale": "Fare sits near median historical levels ($404). Recommend tracking this corridor for typical fare dips 4-6 weeks out."
+        "rationale": "At the 97.8th historical percentile, $597 is severely inflated for this corridor and offers zero estimated savings. You should wait or pass unless dates are inflexible, as fares are highly likely to drop closer to departure."
       },
       "history_90d": [
         597,
@@ -270,16 +273,16 @@ window.DEAL_DATA = {
         "verdict": "WAIT / PASS",
         "baggage_status": "Free Overhead Roller Included (Standard Delta Main Cabin policy)",
         "gotchas": [
-          "58.4th historical percentile indicates pricing is slightly above median despite the holiday timeframe",
-          "Regional jet (CRJ-900) requires gate valet pink-tagging for standard carry-on rollers if overhead space runs tight",
-          "Short 13-night holiday window with a $0 estimated savings vs median"
+          "58.4th historical percentile indicates price is slightly above median",
+          "Regional jet (CRJ-900) requires gate-checking oversized rollers via pink-tag service",
+          "Holiday demand pricing offers zero estimated savings vs median"
         ],
         "positive_highlights": [
-          "Nonstop direct routing with a very fast travel time of under 1 hour",
-          "Delta Main Cabin inclusion of standard carry-on and standard seat selection benefits",
-          "Zero stops eliminates winter hub connection risks"
+          "Nonstop direct routing with a very short 57-minute flight duration",
+          "Delta Main Cabin includes full overhead carry-on and standard perks",
+          "No risky winter hub connections"
         ],
-        "rationale": "At the 58.4th percentile, this quote sits slightly above historical medians with zero estimated savings for the holiday corridor. If alternative dates or flexible travel is possible, waiting for a dip or looking for fare drops is advised, though the nonstop convenience offers baseline value."
+        "rationale": "At the 58.4th percentile during the holiday window, this fare offers no genuine savings compared to historical medians. Since it sits above the threshold for peak holiday value, consider waiting to see if minor fare adjustments materialize or book elsewhere if schedules demand absolute certainty."
       },
       "history_90d": [
         208,
@@ -344,13 +347,14 @@ window.DEAL_DATA = {
         "baggage_status": "$45+ Carry-on Fee",
         "gotchas": [
           "Unbundled fare means overhead carry-on and checked bags cost extra",
-          "Absurd 1-stop routing via BWI for a short ATL-CLT corridor",
-          "92.1th percentile historical pricing represents a severe overpayment"
+          "Absurd 1-stop routing via BWI for a short ATL-CLT trip taking 3h 41m when direct flights take under an hour",
+          "Priced at the 92.1st percentile (overpriced for a budget carrier route)",
+          "Short 30-minute layover at BWI increases risk of misconnecting"
         ],
         "positive_highlights": [
-          "Flown on modern Airbus A321neo equipment"
+          "Operated by Airbus A321neo"
         ],
-        "rationale": "At the 92.1st percentile, paying $418 for a convoluted one-stop Frontier itinerary on a typically short regional corridor is terrible value. Pass on this overpriced shuttle and wait for a direct flight or a heavily discounted alternative."
+        "rationale": "At the 92.1st percentile, paying $418 for a Frontier itinerary with an absurd 1-stop routing via BWI on a short regional hop is an absolute rip-off. Skip this severely overpriced ultra-low-cost option and wait for a direct flight or a genuinely discounted fare."
       },
       "history_90d": [
         224,
@@ -415,15 +419,15 @@ window.DEAL_DATA = {
         "baggage_status": "Free Overhead Roller Included",
         "gotchas": [
           "92.1th percentile historical pricing indicates an expensive peak holiday window",
-          "Winter weather risks at CLT hub on departure",
-          "Main Cabin does not include checked bags ($75 roundtrip)"
+          "Christmas Ski Week is maximum demand period for Salt Lake City traffic",
+          "American Airlines Main Cabin does not include checked bags without status"
         ],
         "positive_highlights": [
-          "Nonstop direct routing saves hours of travel time during peak holiday chaos",
-          "Mid-day departure time (10:45 AM) minimizes early morning winter de-icing delays",
-          "Standard overhead carry-on inclusion avoids budget carrier surprise fees"
+          "Nonstop direct routing eliminates winter connection risks at intermediate hubs",
+          "Favorable morning departure (10:45 AM) reduces morning de-icing delays",
+          "Main Cabin ticket includes standard full-size overhead carry-on and free seat selection"
         ],
-        "rationale": "While the 92.1th percentile pricing reflects a heavy holiday premium, waiting longer for Christmas Ski Week travel on a direct route is a high-risk gamble as seats sell out. Secure this fare immediately to lock in holiday availability without risking explosive last-minute price surges."
+        "rationale": "While priced at the 92.1st percentile, this fare occurs during the absolute peak Christmas Ski Week window when prices only escalate further. Securing a nonstop direct flight now guarantees holiday travel security without risking inventory depletion."
       },
       "history_90d": [
         472,
@@ -463,9 +467,9 @@ window.DEAL_DATA = {
       "stops": 0,
       "layover_hrs": 0.0,
       "connection": null,
-      "departure_time": "6:20 PM",
-      "arrival_time": "7:45 PM",
-      "flight_duration_hrs": "3h 25m",
+      "departure_time": "6:05 AM",
+      "arrival_time": "7:35 AM",
+      "flight_duration_hrs": "3h 30m",
       "cabin": "Economy (Direct Nonstop \u2022 Boeing 737MAX 8 Passenger)",
       "booking_url": "https://www.google.com/travel/flights?q=flights+from+ATL+to+DEN+on+2027-01-15+through+2027-01-19",
       "kayak_url": "https://www.kayak.com/flights/ATL-DEN/2027-01-15/2027-01-19",
@@ -485,17 +489,17 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "BUY NOW",
-        "baggage_status": "2 Checked Bags Free + Carry-on Included",
+        "baggage_status": "2 Bags Free",
         "gotchas": [
-          "100.0th percentile historical pricing due to peak MLK holiday weekend demand",
-          "Winter operational weather risks flying into Denver (DEN)"
+          "Early departure time (6:05 AM) requiring pre-dawn airport arrival",
+          "Peak holiday demand pricing over Martin Luther King Jr. long weekend"
         ],
         "positive_highlights": [
-          "Nonstop direct flight on Boeing 737MAX 8",
-          "Includes two free checked bags and full overhead carry-on allowance",
-          "Favorable evening departure schedule minimizing lost work time"
+          "Nonstop direct routing avoiding winter connection delays",
+          "Two free checked bags included under Southwest policy",
+          "Boeing 737MAX 8 aircraft offering standard mainline cabin space"
         ],
-        "rationale": "While priced at the absolute historical maximum for this corridor, this fare captures prime MLK long weekend ski dates with a nonstop itinerary. With Southwest's industry-leading baggage policy included, lock this in immediately before holiday capacity completely sells out."
+        "rationale": "Even though this fare sits at the top of its historical range due to peak MLK holiday weekend demand, the inclusion of two free checked bags and a direct itinerary provides immense value. Secure this booking immediately to lock in holiday seats before winter weather spikes prices further."
       },
       "history_90d": [
         240,
@@ -557,18 +561,18 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "BUY NOW",
-        "baggage_status": "$45+ Carry-on Fee (Personal item included free)",
+        "baggage_status": "$45+ Carry-on Fee (Personal item included free, overhead roller unbundled)",
         "gotchas": [
-          "Unbundled fare means overhead carry-on and checked bags cost extra",
-          "Airbus A320neo high-density seating with non-reclining pre-set seats",
-          "Ultra-low-cost carrier ancillary fees can quickly add up if not prepared"
+          "Unbundled fare means overhead carry-on and seat selection cost extra",
+          "Evening departure time (7:13 PM) carries minor cascading delay risk during spring break rush",
+          "Operated by Ultra-Low-Cost Carrier with strict baggage and check-in size enforcement"
         ],
         "positive_highlights": [
-          "Phenomenal 4.5th historical percentile pricing for peak Spring Break travel",
-          "Direct nonstop routing with a short 1h 44m flight time",
+          "Phenomenal 4.5th percentile historical pricing ($68 roundtrip during peak Spring Break)",
+          "Direct nonstop flight with a quick 1h 44m total travel time",
           "Estimated savings of $100 compared to the seasonal median fare"
         ],
-        "rationale": "At the 4.5th percentile for a peak Spring Break window, this $68 roundtrip fare is an absolute steal that will not drop lower. Secure this ticket immediately and simply pack light with a personal item to beat the ultra-low-cost carrier fee traps."
+        "rationale": "At the 4.5th percentile for a peak Spring Break travel window, this $68 nonstop fare is an exceptional deal that easily offsets potential ultra-low-cost carrier baggage add-ons. Lock this rate in immediately before demand exhausts inventory."
       },
       "history_90d": [
         180,
@@ -630,15 +634,18 @@ window.DEAL_DATA = {
       },
       "audit": {
         "verdict": "WAIT / PASS",
-        "baggage_status": "Standard Main Cabin: Overhead roller carry-on & personal item included",
+        "baggage_status": "Free Overhead Roller Included (Standard United Economy)",
         "gotchas": [
-          "Tight 0.5h layover connection in IAD \u2014 high missed connection risk",
-          "Early morning departure (6:00 AM) requires arriving at airport by 4:30 AM"
+          "64.0th percentile pricing is above the historical median",
+          "1-stop routing via IAD adds unnecessary travel time for a short domestic corridor",
+          "Regional jet (Embraer 175) requires gate-valet pink-tagging for larger carry-on rollers",
+          "Tight 30-minute connection window at IAD introduces missed-connection risks"
         ],
         "positive_highlights": [
-          "Full Main Cabin ticket on United Airlines with standard seat choice & carry-on bag"
+          "Standard Economy includes a full-sized carry-on bag",
+          "Prime weekend dates for a South Beach spring getaway"
         ],
-        "rationale": "Fare sits near median historical levels ($280). Recommend tracking this corridor for typical fare dips 4-6 weeks out."
+        "rationale": "At the 64th percentile for $454, this 1-stop itinerary is overpriced for a short domestic hop to Miami. You should wait or check direct alternatives to avoid an unnecessary connection and sub-optimal pricing."
       },
       "history_90d": [
         280,
