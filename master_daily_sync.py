@@ -82,10 +82,21 @@ REPO_FILES: dict[str, tuple[Path, list[str]]] = {
     "market-insight": (
         MARKET_INSIGHT_DIR,
         [
+            "index.html",
             "portfolio_data.js",
             "portfolio_state.json",
             "model_memory.json",
+            "model_memory_v3.json",
             "update_model.py",
+            "src/__init__.py",
+            "src/v3_engine.py",
+            "src/agents/__init__.py",
+            "src/agents/client.py",
+            "src/agents/catalyst_scout.py",
+            "src/agents/macro_strategist.py",
+            "src/agents/risk_chair.py",
+            "src/agents/orchestrator.py",
+            "src/agents/weekly_postmortem.py",
             "README.md",
             ".nojekyll",
             ".github/workflows/daily_update.yml",
@@ -124,6 +135,7 @@ REPO_FILES: dict[str, tuple[Path, list[str]]] = {
             "market-insight/portfolio_data.js",
             "market-insight/portfolio_state.json",
             "market-insight/model_memory.json",
+            "market-insight/model_memory_v3.json",
             "deal-scout/index.html",
             "deal-scout/deals_data.js",
         ],
@@ -312,12 +324,13 @@ def pull_latest_cloud_state(project: str, headers: dict[str, str], logger: loggi
 # PIPELINE EXECUTION & CROSS-FOLDER MIRRORING
 # ==============================================================================
 def run_subprocess_step(
-    name: str, script: str, cwd: Path, env: dict[str, str], logger: logging.Logger, timeout_sec: int = 240
+    name: str, script: str, cwd: Path, env: dict[str, str], logger: logging.Logger, timeout_sec: int = 240, extra_args: Optional[list[str]] = None
 ) -> bool:
-    logger.info(f"[{name}] Starting {script} in {cwd} ...")
+    cmd = [sys.executable, script] + (extra_args or [])
+    logger.info(f"[{name}] Starting {' '.join(cmd[1:])} in {cwd} ...")
     try:
         proc = subprocess.run(
-            [sys.executable, script],
+            cmd,
             cwd=str(cwd),
             env=env,
             capture_output=True,
@@ -357,7 +370,7 @@ def mirror_outputs(project: str, logger: logging.Logger) -> None:
             logger.info("[Mirror][CourtVision] Synced courtvision_data.js to root, data/, and master hub.")
 
     elif project == "stocks":
-        files = ("portfolio_state.json", "model_memory.json", "portfolio_data.js")
+        files = ("portfolio_state.json", "model_memory.json", "model_memory_v3.json", "portfolio_data.js", "index.html")
         for fname in files:
             src = MARKET_INSIGHT_DIR / fname
             if not src.exists():
@@ -365,7 +378,25 @@ def mirror_outputs(project: str, logger: logging.Logger) -> None:
             for dst_dir in (SHARP_NEWTON_DIR, MASTER_DIR / "market-insight"):
                 dst_dir.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst_dir / fname)
-        logger.info("[Mirror][Stocks] Synced portfolio state, memory, and data across all 3 folders (preserving redesigned UI).")
+        for code_rel in (
+            "update_model.py",
+            "src/__init__.py",
+            "src/v3_engine.py",
+            "src/agents/__init__.py",
+            "src/agents/client.py",
+            "src/agents/catalyst_scout.py",
+            "src/agents/macro_strategist.py",
+            "src/agents/risk_chair.py",
+            "src/agents/orchestrator.py",
+            "src/agents/weekly_postmortem.py",
+            ".github/workflows/daily_update.yml",
+        ):
+            src_code = MARKET_INSIGHT_DIR / code_rel
+            if src_code.exists():
+                dst_code = SHARP_NEWTON_DIR / code_rel
+                dst_code.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_code, dst_code)
+        logger.info("[Mirror][Stocks] Synced v3 state, memory, data, UI, and src/ across workspaces.")
 
     elif project == "deals":
         src = DEALSCOUT_DIR / "frontend" / "deals_data.js"
@@ -443,37 +474,53 @@ def atomic_deploy_repo(
                 "sha": blob_sha,
             })
 
-        # 5. Build new Git tree, commit, and fast-forward main
-        r_new_tree = requests.post(
-            f"{api_base}/git/trees",
-            headers=headers,
-            json={"base_tree": base_tree_sha, "tree": tree_items},
-            timeout=20,
-        )
-        r_new_tree.raise_for_status()
-        new_tree_sha = r_new_tree.json()["sha"]
+        # 5. Build new Git tree, commit, and fast-forward main (with workflow-scope fallback)
+        def _commit_items(items_to_push: list[dict[str, Any]]) -> str:
+            r_new_tree = requests.post(
+                f"{api_base}/git/trees",
+                headers=headers,
+                json={"base_tree": base_tree_sha, "tree": items_to_push},
+                timeout=30,
+            )
+            r_new_tree.raise_for_status()
+            new_tree_sha = r_new_tree.json()["sha"]
 
-        now_label = dt.datetime.now().strftime("%Y-%m-%d %H:%M ET")
-        file_summary = ", ".join(p for p, _ in changed[:4]) + ("..." if len(changed) > 4 else "")
-        commit_msg = f"Master Portfolio Atomic Sync ({now_label}): {len(changed)} file(s) [{file_summary}]"
+            now_label = dt.datetime.now().strftime("%Y-%m-%d %H:%M ET")
+            names = [it["path"] for it in items_to_push]
+            file_summary = ", ".join(names[:4]) + ("..." if len(names) > 4 else "")
+            commit_msg = f"Master Portfolio Atomic Sync ({now_label}): {len(items_to_push)} file(s) [{file_summary}]"
 
-        r_new_commit = requests.post(
-            f"{api_base}/git/commits",
-            headers=headers,
-            json={"message": commit_msg, "tree": new_tree_sha, "parents": [head_sha]},
-            timeout=20,
-        )
-        r_new_commit.raise_for_status()
-        new_commit_sha = r_new_commit.json()["sha"]
+            r_new_commit = requests.post(
+                f"{api_base}/git/commits",
+                headers=headers,
+                json={"message": commit_msg, "tree": new_tree_sha, "parents": [head_sha]},
+                timeout=30,
+            )
+            r_new_commit.raise_for_status()
+            new_commit_sha = r_new_commit.json()["sha"]
 
-        r_patch = requests.patch(
-            f"{api_base}/git/refs/heads/main",
-            headers=headers,
-            json={"sha": new_commit_sha},
-            timeout=15,
-        )
-        r_patch.raise_for_status()
-        logger.info(f"[Deploy][{repo_name}] Pushed single commit {new_commit_sha[:8]} ({len(changed)} file(s)).")
+            r_patch = requests.patch(
+                f"{api_base}/git/refs/heads/main",
+                headers=headers,
+                json={"sha": new_commit_sha},
+                timeout=30,
+            )
+            r_patch.raise_for_status()
+            return new_commit_sha
+
+        try:
+            new_commit_sha = _commit_items(tree_items)
+            logger.info(f"[Deploy][{repo_name}] Pushed single commit {new_commit_sha[:8]} ({len(tree_items)} file(s)).")
+        except requests.HTTPError as http_err:
+            status_code = http_err.response.status_code if http_err.response is not None else 0
+            non_wf_items = [it for it in tree_items if not it["path"].startswith(".github/workflows/")]
+            if status_code in (403, 422) and len(non_wf_items) < len(tree_items) and non_wf_items:
+                wf_skipped = [it["path"] for it in tree_items if it["path"].startswith(".github/workflows/")]
+                logger.warning(f"[Deploy][{repo_name}] Token lacks 'workflow' OAuth scope for {wf_skipped}; retrying push without workflow file(s).")
+                new_commit_sha = _commit_items(non_wf_items)
+                logger.info(f"[Deploy][{repo_name}] Pushed single commit {new_commit_sha[:8]} ({len(non_wf_items)} file(s); workflow skipped).")
+            else:
+                raise
         return True
     except Exception as exc:
         logger.error(f"[Deploy][{repo_name}] Deployment failed: {exc}")
@@ -521,7 +568,11 @@ def main() -> int:
             if proj == "courtvision":
                 ok = run_subprocess_step("CourtVision", "update_model.py", COURTVISION_DIR, env, logger)
             elif proj == "stocks":
-                ok = run_subprocess_step("Stocks", "update_model.py", MARKET_INSIGHT_DIR, env, logger)
+                if dt.datetime.now().weekday() >= 5:
+                    logger.info("[Stocks] Weekend — US equity markets closed; skipping redundant stock model run.")
+                    ok = True
+                else:
+                    ok = run_subprocess_step("Stocks", "update_model.py", MARKET_INSIGHT_DIR, env, logger, extra_args=["--no-github-sync"])
             elif proj == "deals":
                 ok = run_subprocess_step("DealScout", "scout_deals.py", DEALSCOUT_DIR, env, logger)
             else:

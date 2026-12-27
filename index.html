@@ -917,9 +917,9 @@
             <div class="system-narrative">
               <h3>Market Insight</h3>
               <p>
-                An autonomous $7,000 paper-trading forward test across 19 liquid equities, benchmarked every market close against the S&amp;P 500 and seven passive allocations. After watching the original v1 baseline eat full market drawdowns during a choppy tape, I forked v2.0 to enforce strict -7% stop-losses and a dynamic cash defense shield whenever SPY trades below its 50-day trend.
+                An autonomous $7,000 paper-trading forward test across 19 liquid equities, benchmarked every market close against the S&amp;P 500 and seven passive allocations. After tracking v1.0 (always invested) and v2.0 (flat -7% stops &amp; cash shield), I forked <strong>v3.0 Multi-Agent</strong> from v2.0 with ATR volatility-scaled stops, a 3-tier market regime, automatic cash re-deployment, and a 3-agent Gemini committee that reviews every trade before execution.
               </p>
-              <div class="system-stack">Python &middot; GitHub Actions &middot; Gemini API &middot; Benchmark Telemetry</div>
+              <div class="system-stack">Python &middot; Multi-Agent Committee &middot; Gemini API &middot; GitHub Actions &middot; Benchmark Telemetry</div>
               <a href="market-insight/" class="system-cta">Open Market Insight
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -927,7 +927,7 @@
             <div class="telemetry-panel" aria-label="Market Insight live telemetry">
               <div class="telemetry-grid">
                 <div class="telemetry-cell">
-                  <div class="telemetry-label">Portfolio Value (v2.0)</div>
+                  <div class="telemetry-label">Portfolio Value (v3.0)</div>
                   <div class="telemetry-value" id="mi-val">$6,673.00</div>
                   <div class="telemetry-sub val-neg" id="mi-pnl">-$327.00 (-4.67%)</div>
                 </div>
@@ -1245,28 +1245,28 @@
         var mi = window.MARKET_INSIGHT_DATA;
         if (mi && Array.isArray(mi.day_tabs) && mi.day_tabs.length > 0) {
           var lastTab = mi.day_tabs[mi.day_tabs.length - 1];
-          var p2 = lastTab.portfolio_v2 || lastTab.portfolio;
-          if (p2) {
+          var pActive = lastTab.portfolio_v3 || lastTab.portfolio_v2 || lastTab.portfolio;
+          if (pActive) {
             var valEl = document.getElementById('mi-val');
             var pnlEl = document.getElementById('mi-pnl');
             var alphaEl = document.getElementById('mi-alpha');
             var cashEl = document.getElementById('mi-cash');
             var updEl = document.getElementById('mi-updated');
 
-            if (valEl && typeof p2.total_value === 'number') {
-              valEl.textContent = fmtCurrency(p2.total_value);
+            if (valEl && typeof pActive.total_value === 'number') {
+              valEl.textContent = fmtCurrency(pActive.total_value);
             }
-            if (pnlEl && typeof p2.total_gain_dollars === 'number' && typeof p2.total_gain_pct === 'number') {
-              pnlEl.textContent = fmtSignedCurrency(p2.total_gain_dollars) + ' (' + fmtSignedPct(p2.total_gain_pct, 2) + ')';
-              setDeltaClass(pnlEl, p2.total_gain_dollars);
+            if (pnlEl && typeof pActive.total_gain_dollars === 'number' && typeof pActive.total_gain_pct === 'number') {
+              pnlEl.textContent = fmtSignedCurrency(pActive.total_gain_dollars) + ' (' + fmtSignedPct(pActive.total_gain_pct, 2) + ')';
+              setDeltaClass(pnlEl, pActive.total_gain_dollars);
             }
-            if (alphaEl && typeof p2.alpha_pct === 'number') {
-              alphaEl.textContent = fmtSignedPct(p2.alpha_pct, 2);
-              setDeltaClass(alphaEl, p2.alpha_pct);
+            if (alphaEl && typeof pActive.alpha_pct === 'number') {
+              alphaEl.textContent = fmtSignedPct(pActive.alpha_pct, 2);
+              setDeltaClass(alphaEl, pActive.alpha_pct);
             }
-            if (cashEl && typeof p2.cash_reserve === 'number' && p2.total_value > 0) {
-              var cashPct = ((p2.cash_reserve / p2.total_value) * 100).toFixed(1);
-              var holdingsList = lastTab.holdings_v2 || lastTab.holdings || [];
+            if (cashEl && typeof pActive.cash_reserve === 'number' && pActive.total_value > 0) {
+              var cashPct = ((pActive.cash_reserve / pActive.total_value) * 100).toFixed(1);
+              var holdingsList = lastTab.holdings_v3 || lastTab.holdings_v2 || lastTab.holdings || [];
               cashEl.textContent = cashPct + '% \u00b7 ' + holdingsList.length + ' equities';
             }
             if (updEl && mi.last_updated) {
