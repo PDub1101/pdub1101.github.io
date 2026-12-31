@@ -70,13 +70,23 @@ REPO_FILES: dict[str, tuple[Path, list[str]]] = {
             ".github/workflows/daily_courtvision.yml",
             "data/bankroll_state.json",
             "data/decision_basis.json",
+            "data/line_snapshots.json",
             "data/courtvision_data.js",
+            "MULTI_AGENT_WORKFLOW_REPORT.md",
+            "CourtVision_v3_Checkpoints.md",
             "src/data_fetcher.py",
             "src/quant_model.py",
             "src/gemini_veto.py",
             "src/bankroll_manager.py",
             "src/grader.py",
             "src/forecaster.py",
+            "src/agents/__init__.py",
+            "src/agents/client.py",
+            "src/agents/medic.py",
+            "src/agents/scout.py",
+            "src/agents/chair.py",
+            "src/agents/postmortem.py",
+            "src/agents/orchestrator.py",
         ],
     ),
     "market-insight": (
@@ -241,24 +251,35 @@ def _parse_et_dt(val: str) -> dt.datetime:
         return dt.datetime.min
 
 
-def pull_latest_cloud_state(project: str, headers: dict[str, str], logger: logging.Logger) -> None:
+def pull_latest_cloud_state(project: str, headers: dict[str, str], logger: logging.Logger) -> dict[str, Any]:
+    meta: dict[str, Any] = {"cloud_fresh": False}
     if project == "courtvision":
         remote_bytes = fetch_remote_file_bytes("court-vision", "data/bankroll_state.json", headers)
         if not remote_bytes:
-            return
+            return meta
         remote_state = json.loads(remote_bytes.decode("utf-8"))
         local_path = COURTVISION_DIR / "data" / "bankroll_state.json"
         local_state = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else {}
 
         r_dt = _parse_iso_dt(remote_state.get("last_updated", ""))
         l_dt = _parse_iso_dt(local_state.get("last_updated", ""))
+        age_hours = (dt.datetime.now(dt.timezone.utc) - r_dt).total_seconds() / 3600.0
+        meta["cloud_fresh"] = age_hours < 3.0
+
         r_count = len(remote_state.get("settled_bets", [])) + len(remote_state.get("active_bets", []))
         l_count = len(local_state.get("settled_bets", [])) + len(local_state.get("active_bets", []))
         r_settled = len(remote_state.get("settled_bets", []))
         l_settled = len(local_state.get("settled_bets", []))
 
+        # Always refresh morning line snapshots if present on cloud
+        snap_bytes = fetch_remote_file_bytes("court-vision", "data/line_snapshots.json", headers)
+        if snap_bytes:
+            snap_path = COURTVISION_DIR / "data" / "line_snapshots.json"
+            snap_path.parent.mkdir(parents=True, exist_ok=True)
+            snap_path.write_bytes(snap_bytes)
+
         if (r_dt > l_dt and r_settled >= l_settled) or (r_count > l_count and r_settled >= l_settled):
-            logger.info(f"[Guard][CourtVision] Remote cloud state is newer ({remote_state.get('last_updated')}); pulling down before run.")
+            logger.info(f"[Guard][CourtVision] Remote cloud state is newer ({remote_state.get('last_updated')}, {age_hours:.1f}h old); pulling down before run.")
             local_path.write_bytes(remote_bytes)
             basis_bytes = fetch_remote_file_bytes("court-vision", "data/decision_basis.json", headers)
             if basis_bytes:
@@ -275,7 +296,8 @@ def pull_latest_cloud_state(project: str, headers: dict[str, str], logger: loggi
                     target_path.parent.mkdir(parents=True, exist_ok=True)
                     target_path.write_bytes(data_bytes)
         else:
-            logger.info("[Guard][CourtVision] Local state is current or ahead of remote.")
+            logger.info(f"[Guard][CourtVision] Local state is current or ahead of remote (cloud age: {age_hours:.1f}h).")
+        return meta
 
     elif project == "stocks":
         remote_bytes = fetch_remote_file_bytes("market-insight", "portfolio_state.json", headers)
@@ -318,6 +340,7 @@ def pull_latest_cloud_state(project: str, headers: dict[str, str], logger: loggi
             local_path.write_bytes(remote_bytes)
         else:
             logger.info("[Guard][DealScout] Local history is current or ahead of remote.")
+    return meta
 
 
 # ==============================================================================
@@ -367,7 +390,13 @@ def mirror_outputs(project: str, logger: logging.Logger) -> None:
             for dst in targets:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
-            logger.info("[Mirror][CourtVision] Synced courtvision_data.js to root, data/, and master hub.")
+        for ui_file in ("index.html", "app.js"):
+            ui_src = COURTVISION_DIR / ui_file
+            if ui_src.exists():
+                ui_dst = MASTER_DIR / "court-vision" / ui_file
+                ui_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ui_src, ui_dst)
+        logger.info("[Mirror][CourtVision] Synced courtvision_data.js, index.html, and app.js across root, data/, and master hub.")
 
     elif project == "stocks":
         files = ("portfolio_state.json", "model_memory.json", "model_memory_v3.json", "portfolio_data.js", "index.html")
@@ -560,13 +589,18 @@ def main() -> int:
 
     if not args.deploy_only:
         for proj in projects:
+            guard_meta: dict[str, Any] = {"cloud_fresh": False}
             try:
-                pull_latest_cloud_state(proj, headers, logger)
+                guard_meta = pull_latest_cloud_state(proj, headers, logger) or {"cloud_fresh": False}
             except Exception as exc:
                 logger.warning(f"[Guard][{proj}] Remote state check warning (continuing with local): {exc}")
 
             if proj == "courtvision":
-                ok = run_subprocess_step("CourtVision", "update_model.py", COURTVISION_DIR, env, logger)
+                if guard_meta.get("cloud_fresh"):
+                    logger.info("[CourtVision] Cloud GitHub Actions updated <3h ago; skipping redundant local run (mirroring fresh cloud state to portfolio hub only).")
+                    ok = True
+                else:
+                    ok = run_subprocess_step("CourtVision", "update_model.py", COURTVISION_DIR, env, logger, extra_args=["--mode", "auto"])
             elif proj == "stocks":
                 if dt.datetime.now().weekday() >= 5:
                     logger.info("[Stocks] Weekend — US equity markets closed; skipping redundant stock model run.")
